@@ -1,103 +1,64 @@
--- PERES HUB | Authorized Roblox Studio test UI
--- Install as a LocalScript in StarterPlayerScripts (your own experience).
--- Demo key only: client-side validation is NOT security.
-local Players=game:GetService("Players")
+-- PERES HUB | UI-only demonstration
+-- Safe UI demo: no gameplay modification, no character manipulation, no exploit features.
 local TweenService=game:GetService("TweenService")
-local RunService=game:GetService("RunService")
+local Players=game:GetService("Players")
 local player=Players.LocalPlayer
-local gui=Instance.new("ScreenGui"); gui.Name="PeresHub";gui.ResetOnSpawn=false;gui.IgnoreGuiInset=true;gui.Parent=player:WaitForChild("PlayerGui")
-local C={bg=Color3.fromRGB(9,7,16),panel=Color3.fromRGB(15,12,25),card=Color3.fromRGB(25,20,38),purple=Color3.fromRGB(155,42,255),purple2=Color3.fromRGB(190,95,255),white=Color3.fromRGB(245,242,255),muted=Color3.fromRGB(166,155,184),green=Color3.fromRGB(40,230,130)}
-local function corner(o,r) local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,r);c.Parent=o end
-local function stroke(o,col,t) local s=Instance.new("UIStroke");s.Color=col;s.Thickness=t or 1;s.Transparency=.2;s.Parent=o end
-local function tween(o,props,d) TweenService:Create(o,TweenInfo.new(d or .25,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),props):Play() end
-local function make(parent,cls,props) local o=Instance.new(cls);for k,v in pairs(props) do o[k]=v end;o.Parent=parent;return o end
-local function label(parent,text,size,color,bold) return make(parent,"TextLabel",{BackgroundTransparency=1,Text=text,TextSize=size,TextColor3=color,Font=bold and Enum.Font.GothamBold or Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,Size=UDim2.new(1,0,0,30),Parent=parent}) end
-local function button(parent,text,size) local b=make(parent,"TextButton",{Text=text,TextSize=size or 15,Font=Enum.Font.GothamBold,TextColor3=C.white,BackgroundColor3=C.card,AutoButtonColor=false,Size=UDim2.new(1,0,0,44)});corner(b,10);return b end
-local main=make(gui,"Frame",{Size=UDim2.fromScale(.84,.76),Position=UDim2.fromScale(.5,.54),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=C.panel,Visible=false});corner(main,20);stroke(main,C.purple,2)
-local scale=make(main,"UIScale",{Scale=1})
-local side=make(main,"Frame",{Size=UDim2.new(0,168,1,0),BackgroundColor3=C.bg});corner(side,18)
-label(side,"♛  PERES HUB",16,C.purple2,true).Position=UDim2.new(0,16,0,18)
-local content=make(main,"Frame",{Position=UDim2.new(0,178,0,12),Size=UDim2.new(1,-190,1,-24),BackgroundTransparency=1})
-local close=button(main,"×",24);close.Size=UDim2.new(0,48,0,44);close.Position=UDim2.new(1,-58,0,10)
-local navNames={"⌂   Home","♟   Player","◉   Visual","⚙   Misc","☷   Settings"}
-local navBtns={}
-for i,n in ipairs(navNames) do local b=button(side,n,14);b.Position=UDim2.new(0,12,0,100+(i-1)*52);b.Size=UDim2.new(1,-24,0,42);b.TextXAlignment=Enum.TextXAlignment.Left;navBtns[i]=b end
-local pageTitle=label(content,"Home",25,C.white,true);pageTitle.Size=UDim2.new(1,0,0,38)
-local sub=label(content,"Bem-vindo ao Peres Hub",13,C.muted,false);sub.Position=UDim2.new(0,0,0,38)
-local pages={}
-local function clearPage() for _,v in ipairs(content:GetChildren()) do if v~=pageTitle and v~=sub then v:Destroy() end end end
-local function card(parent,y,h) local f=make(parent,"Frame",{Position=UDim2.new(0,0,0,y),Size=UDim2.new(1,0,0,h),BackgroundColor3=C.card});corner(f,14);stroke(f,Color3.fromRGB(55,38,80),1);return f end
-local function switch(parent,y,title,desc,initial,callback)
- local f=card(parent,y,64);local t=label(f,title,15,C.white,true);t.Position=UDim2.new(0,14,0,6);t.Size=UDim2.new(.7,0,0,24)
- local d=label(f,desc,11,C.muted,false);d.Position=UDim2.new(0,14,0,32);d.Size=UDim2.new(.72,0,0,20)
- local b=make(f,"TextButton",{Position=UDim2.new(1,-58,0,18),Size=UDim2.new(0,44,0,28),Text="",BackgroundColor3=initial and C.purple or Color3.fromRGB(65,58,76),AutoButtonColor=false});corner(b,15)
- local knob=make(b,"Frame",{Position=initial and UDim2.new(1,-24,0,4) or UDim2.new(0,4,0,4),Size=UDim2.new(0,20,0,20),BackgroundColor3=C.white});corner(knob,10)
- local state=initial; b.Activated:Connect(function() state=not state;tween(b,{BackgroundColor3=state and C.purple or Color3.fromRGB(65,58,76)});tween(knob,{Position=state and UDim2.new(1,-24,0,4) or UDim2.new(0,4,0,4)});callback(state) end)
- return f
+local gui=Instance.new("ScreenGui");gui.Name="PeresHubDemo";gui.ResetOnSpawn=false;gui.Parent=player:WaitForChild("PlayerGui")
+local C={bg=Color3.fromRGB(10,8,16),panel=Color3.fromRGB(20,15,30),card=Color3.fromRGB(32,25,46),purple=Color3.fromRGB(154,65,255),light=Color3.fromRGB(212,170,255),white=Color3.fromRGB(245,240,255),muted=Color3.fromRGB(160,150,175)}
+local function make(p,c,props)local o=Instance.new(c);for k,v in pairs(props)do o[k]=v end;o.Parent=p;return o end
+local function round(o,r)local x=Instance.new("UICorner");x.CornerRadius=UDim.new(0,r);x.Parent=o end
+local function outline(o,col)local x=Instance.new("UIStroke");x.Color=col;x.Transparency=.25;x.Parent=o end
+local function tw(o,p,d)TweenService:Create(o,TweenInfo.new(d or .25,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),p):Play()end
+local function label(p,t,s,col,bold)return make(p,"TextLabel",{BackgroundTransparency=1,Text=t,TextSize=s,TextColor3=col,Font=bold and Enum.Font.GothamBold or Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Size=UDim2.new(1,0,0,28)})end
+local function btn(p,t)local b=make(p,"TextButton",{Text=t,TextSize=14,Font=Enum.Font.GothamBold,TextColor3=C.white,BackgroundColor3=C.card,AutoButtonColor=false,Size=UDim2.new(1,0,0,42)});round(b,10);return b end
+local window=make(gui,"Frame",{Size=UDim2.new(.88,0,.72,0),Position=UDim2.new(.5,0,.54,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=C.panel,Visible=false});round(window,18);outline(window,C.purple)
+local sidebar=make(window,"Frame",{Size=UDim2.new(0,145,1,0),BackgroundColor3=C.bg});round(sidebar,18)
+label(sidebar,"♛ PERES HUB",16,C.light,true).Position=UDim2.new(0,12,0,18)
+local content=make(window,"Frame",{Position=UDim2.new(0,155,0,12),Size=UDim2.new(1,-167,1,-24),BackgroundTransparency=1})
+local title=label(content,"Home",24,C.white,true);title.Size=UDim2.new(1,0,0,34)
+local subtitle=label(content,"Interface demonstration",12,C.muted,false);subtitle.Position=UDim2.new(0,0,0,34)
+local close=btn(window,"×");close.Size=UDim2.new(0,38,0,36);close.Position=UDim2.new(1,-45,0,6)
+local nav={"⌂ Home","♟ Player","◉ Visual","✦ Misc","⚙ Settings"};local navbtn={}
+for i,n in ipairs(nav)do local b=btn(sidebar,n);b.Position=UDim2.new(0,10,0,76+(i-1)*48);b.Size=UDim2.new(1,-20,0,40);b.TextXAlignment=Enum.TextXAlignment.Left;navbtn[i]=b end
+local function panel(y,h)local f=make(content,"Frame",{Position=UDim2.new(0,0,0,y),Size=UDim2.new(1,0,0,h),BackgroundColor3=C.card});round(f,12);outline(f,Color3.fromRGB(70,45,95));return f end
+local function toggle(y,caption,detail,initial)
+ local f=panel(y,58);label(f,caption,14,C.white,true).Position=UDim2.new(0,12,0,4);local d=label(f,detail,11,C.muted,false);d.Position=UDim2.new(0,12,0,29);d.Size=UDim2.new(.72,0,0,20)
+ local on=initial;local b=make(f,"TextButton",{Text="",Size=UDim2.new(0,42,0,26),Position=UDim2.new(1,-54,0,16),BackgroundColor3=on and C.purple or Color3.fromRGB(70,65,80)});round(b,14);local k=make(b,"Frame",{Size=UDim2.new(0,18,0,18),Position=on and UDim2.new(1,-22,0,4)or UDim2.new(0,4,0,4),BackgroundColor3=C.white});round(k,10)
+ b.Activated:Connect(function()on=not on;tw(b,{BackgroundColor3=on and C.purple or Color3.fromRGB(70,65,80)});tw(k,{Position=on and UDim2.new(1,-22,0,4)or UDim2.new(0,4,0,4)})end)
 end
-local function slider(parent,y,title,min,max,default,callback)
- local f=card(parent,y,82);label(f,title,14,C.white,true).Position=UDim2.new(0,14,0,5)
- local valueText=label(f,tostring(default),13,C.purple2,true);valueText.Position=UDim2.new(1,-70,0,5);valueText.TextXAlignment=Enum.TextXAlignment.Right;valueText.Size=UDim2.new(0,55,0,26)
- local bar=make(f,"Frame",{Position=UDim2.new(0,14,0,48),Size=UDim2.new(1,-28,0,8),BackgroundColor3=Color3.fromRGB(58,48,74)});corner(bar,5)
- local fill=make(bar,"Frame",{Size=UDim2.new((default-min)/(max-min),0,1,0),BackgroundColor3=C.purple});corner(fill,5)
- local knob=make(bar,"TextButton",{Size=UDim2.new(0,22,0,22),Position=UDim2.new((default-min)/(max-min),-11,.5,-11),Text="",BackgroundColor3=C.white,AutoButtonColor=false});corner(knob,12)
- local dragging=false
- local function set(x) local pct=math.clamp((x-bar.AbsolutePosition.X)/bar.AbsoluteSize.X,0,1);local v=math.floor(min+pct*(max-min));fill.Size=UDim2.new(pct,0,1,0);knob.Position=UDim2.new(pct,-11,.5,-11);valueText.Text=tostring(v);callback(v) end
- knob.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dragging=true end end)
- knob.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dragging=false end end)
- bar.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then set(i.Position.X) end end)
- RunService.RenderStepped:Connect(function() if dragging then local mouse=player:GetMouse();set(mouse.X) end end)
- return f
+local function slider(y,caption,min,max,default)
+ local f=panel(y,78);label(f,caption,14,C.white,true).Position=UDim2.new(0,12,0,4);local val=label(f,tostring(default),13,C.light,true);val.Position=UDim2.new(1,-50,0,4);val.Size=UDim2.new(0,40,0,25);val.TextXAlignment=Enum.TextXAlignment.Right
+ local bar=make(f,"Frame",{Position=UDim2.new(0,12,0,47),Size=UDim2.new(1,-24,0,7),BackgroundColor3=Color3.fromRGB(70,60,85)});round(bar,5);local pct=(default-min)/(max-min);local fill=make(bar,"Frame",{Size=UDim2.new(pct,0,1,0),BackgroundColor3=C.purple});round(fill,5)
+ local knob=make(bar,"TextButton",{Text="",Size=UDim2.new(0,18,0,18),Position=UDim2.new(pct,-9,.5,-9),BackgroundColor3=C.white});round(knob,9)
+ local dragging=false;local function update(x)local p=math.clamp((x-bar.AbsolutePosition.X)/bar.AbsoluteSize.X,0,1);local v=math.floor(min+p*(max-min));fill.Size=UDim2.new(p,0,1,0);knob.Position=UDim2.new(p,-9,.5,-9);val.Text=tostring(v)end
+ knob.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dragging=true end end);knob.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dragging=false end end)
+ bar.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then update(i.Position.X)end end)
+ local input=game:GetService("UserInputService");input.InputChanged:Connect(function(i)if dragging and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then update(i.Position.X)end end)
 end
-local function setPage(i)
- clearPage();pageTitle.Text=({ "Home","Player","Visual","Misc","Settings"})[i];sub.Text=({ "Bem-vindo ao Peres Hub!","Ajustes de personagem no seu jogo","Ajustes de visualização","Ferramentas de teste","Personalize o painel"})[i]
- for j,b in ipairs(navBtns) do tween(b,{BackgroundColor3=j==i and C.purple or C.card}) end
- if i==1 then
- switch(content,86,"FPS display","Indicador visual demonstrativo",true,function() end)
- switch(content,158,"Interface compacta","Demonstração de alternância",false,function() end)
- local st=card(content,230,64);label(st,"Status",15,C.white,true).Position=UDim2.new(0,14,0,6);label(st,"Painel de teste • experiência própria",12,C.green,false).Position=UDim2.new(0,14,0,32)
- elseif i==2 then
- local vp=make(content,"ViewportFrame",{Position=UDim2.new(0,0,0,86),Size=UDim2.new(0,1,0,180),BackgroundColor3=C.card});corner(vp,14);stroke(vp,C.purple,1)
- local world=Instance.new("WorldModel");world.Parent=vp
- local cam=Instance.new("Camera");cam.Parent=vp;vp.CurrentCamera=cam
- local function avatar() local ch=player.Character;if ch then local cl=ch:Clone();for _,obj in ipairs(cl:GetDescendants()) do if obj:IsA("Script") or obj:IsA("LocalScript") then obj:Destroy() end end;cl.Parent=world;cl:PivotTo(CFrame.new());cam.CFrame=CFrame.new(Vector3.new(0,2.2,6),Vector3.new(0,1.3,0)) end end
- avatar()
- local speed=16;local jump=50
- slider(content,280,"Velocidade",8,100,speed,function(v) speed=v;local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid");if h then h.WalkSpeed=v end end)
- slider(content,372,"Pulo",20,150,jump,function(v) jump=v;local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid");if h then h.UseJumpPower=true;h.JumpPower=v end end)
- local reset=button(content,"Restaurar padrão (16 / 50)",14);reset.Position=UDim2.new(0,0,0,464);reset.Activated:Connect(function() speed=16;jump=50;local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid");if h then h.WalkSpeed=16;h.UseJumpPower=true;h.JumpPower=50 end;setPage(2) end)
- elseif i==3 then
- switch(content,86,"Reduzir efeitos","Opção demonstrativa para o teu jogo",false,function() end)
- switch(content,158,"Modo escuro","Opção demonstrativa",false,function() end)
- switch(content,230,"Mostrar partículas","Opção demonstrativa",true,function() end)
- elseif i==4 then
- local c=card(content,86,74);label(c,"Ferramentas de teste",15,C.white,true).Position=UDim2.new(0,14,0,6);label(c,"Este espaço pode receber ferramentas autorizadas do teu jogo.",12,C.muted,false).Position=UDim2.new(0,14,0,34)
- elseif i==5 then
- switch(content,86,"Minimizar ao fechar","Botão de minimizar",true,function() end)
- switch(content,158,"Tema roxo","Tema atual",true,function() end)
- local c=card(content,230,64);label(c,"Interface • Peres Hub v1.0",13,C.purple2,true).Position=UDim2.new(0,14,0,18)
- end
+local function clear()for _,v in ipairs(content:GetChildren())do if v~=title and v~=subtitle then v:Destroy()end end end
+local function page(i)
+ clear();title.Text=({"Home","Player","Visual","Misc","Settings"})[i];subtitle.Text=({"Dashboard demo","Sliders are simulated only","Visual UI preferences","Demo tools","Panel options"})[i]
+ for j,b in ipairs(navbtn)do tw(b,{BackgroundColor3=j==i and C.purple or C.card})end
+ if i==1 then toggle(82,"Status card","Interface active • UI-only demo",true);toggle(150,"Animated transitions","Demo switch",true);local f=panel(218,68);label(f,"PERES HUB",16,C.light,true).Position=UDim2.new(0,12,0,6);label(f,"Version 1.0 • UI showcase",12,C.muted,false).Position=UDim2.new(0,12,0,34)
+ elseif i==2 then slider(82,"Speed preview",0,100,16);slider(172,"Jump preview",0,150,50);local f=panel(262,62);label(f,"Simulation only",13,C.light,true).Position=UDim2.new(0,12,0,8);label(f,"These values do not change gameplay.",11,C.muted,false).Position=UDim2.new(0,12,0,32)
+ elseif i==3 then toggle(82,"Glow preview","Visual demo switch",true);toggle(150,"Particles preview","Visual demo switch",false);toggle(218,"Dark theme","Theme toggle demo",true)
+ elseif i==4 then local f=panel(82,100);label(f,"Demo utilities",15,C.white,true).Position=UDim2.new(0,12,0,8);label(f,"This tab is reserved for safe UI examples.",12,C.muted,false).Position=UDim2.new(0,12,0,42)
+ else toggle(82,"Compact layout","UI option demonstration",false);toggle(150,"Purple accent","Current theme",true);local f=panel(218,60);label(f,"PeresHub UI demo",13,C.light,true).Position=UDim2.new(0,12,0,16)end
 end
-for i,b in ipairs(navBtns) do b.Activated:Connect(function() setPage(i) end) end
-close.Activated:Connect(function() tween(main,{Position=UDim2.fromScale(.5,1.4),BackgroundTransparency=1},.22);task.wait(.24);main.Visible=false;main.BackgroundTransparency=0;main.Position=UDim2.fromScale(.5,.54) end)
-local keyScreen=make(gui,"Frame",{Size=UDim2.fromScale(.34,.46),Position=UDim2.fromScale(.5,.5),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=C.panel});corner(keyScreen,20);stroke(keyScreen,C.purple,2)
-label(keyScreen,"♛",36,C.purple2,true).Size=UDim2.new(1,0,0,60)
-label(keyScreen,"PERES HUB",26,C.white,true).Position=UDim2.new(0,20,0,60);label(keyScreen,"MOD MENU PREMIUM",12,C.muted,true).Position=UDim2.new(0,20,0,95)
-label(keyScreen,"VERIFICAÇÃO DE KEY",16,C.white,true).Position=UDim2.new(0,20,0,135)
-label(keyScreen,"Digite a chave demonstrativa para continuar.",12,C.muted,false).Position=UDim2.new(0,20,0,165)
-local input=make(keyScreen,"TextBox",{Position=UDim2.new(0,20,0,205),Size=UDim2.new(1,-40,0,42),BackgroundColor3=C.card,Text="",PlaceholderText="Digite a chave...",PlaceholderColor3=C.muted,TextColor3=C.white,Font=Enum.Font.Gotham,TextSize=14});corner(input,10);stroke(input,C.purple,1)
-local verify=button(keyScreen,"✓  VERIFICAR KEY",15);verify.Position=UDim2.new(0,20,0,260);verify.Size=UDim2.new(1,-40,0,46);verify.BackgroundColor3=C.purple
-label(keyScreen,"PERES HUB • Demo • Acesso de teste",11,C.muted,false).Position=UDim2.new(0,20,1,-36)
-verify.Activated:Connect(function()
- if input.Text=="PERES-DEMO-2026" or input.Text=="PERES-DEMO" then
- verify.Text="✓  CHAVE ACEITA";tween(verify,{BackgroundColor3=C.green},.15)
- for _=1,18 do local particle=make(keyScreen,"Frame",{Size=UDim2.new(0,math.random(4,10),0,math.random(4,10)),Position=UDim2.new(math.random(),0,math.random(),0),BackgroundColor3=C.purple2});tween(particle,{Position=UDim2.new(math.random(),0,math.random(),0),BackgroundTransparency=1,Rotation=180},.5);task.delay(.5,function()particle:Destroy()end) end
- tween(keyScreen,{Size=UDim2.fromScale(.01,.01),Rotation=8,BackgroundTransparency=1},.5);task.wait(.52);keyScreen:Destroy()
- main.Visible=true;main.Position=UDim2.fromScale(.5,-.5);main.Size=UDim2.fromScale(.84,.76);tween(main,{Position=UDim2.fromScale(.5,.54)},.55);setPage(1)
- else verify.Text="✕  KEY INVÁLIDA";tween(verify,{BackgroundColor3=Color3.fromRGB(175,45,65)},.2);task.wait(.8);verify.Text="✓  VERIFICAR KEY";tween(verify,{BackgroundColor3=C.purple},.2) end
-end)
--- Floating reopen button
-local reopen=make(gui,"TextButton",{Text="♛",TextSize=24,Font=Enum.Font.GothamBold,TextColor3=C.white,BackgroundColor3=C.panel,Size=UDim2.new(0,56,0,56),Position=UDim2.new(0,20,0,.45),Visible=false});corner(reopen,28);stroke(reopen,C.purple,2)
-reopen.Activated:Connect(function()main.Visible=true;reopen.Visible=false;tween(main,{Position=UDim2.fromScale(.5,.54)},.3)end)
-close.Activated:Connect(function()task.delay(.25,function()if not main.Visible then reopen.Visible=true end end)end)
-player.CharacterAdded:Connect(function(char) task.wait(.5);local h=char:FindFirstChildOfClass("Humanoid");if h then h.WalkSpeed=16;h.UseJumpPower=true;h.JumpPower=50 end end)
+for i,b in ipairs(navbtn)do b.Activated:Connect(function()page(i)end)end
+local reopen=make(gui,"TextButton",{Text="♛",TextSize=24,Font=Enum.Font.GothamBold,TextColor3=C.white,BackgroundColor3=C.panel,Size=UDim2.new(0,54,0,54),Position=UDim2.new(0,16,.5,0),Visible=false});round(reopen,27);outline(reopen,C.purple)
+local function show()window.Visible=true;reopen.Visible=false;window.Position=UDim2.new(.5,0,-.4,0);tw(window,{Position=UDim2.new(.5,0,.54,0)},.45)end
+close.Activated:Connect(function()tw(window,{Position=UDim2.new(.5,0,1.4,0)},.22);task.delay(.24,function()window.Visible=false;reopen.Visible=true;window.Position=UDim2.new(.5,0,.54,0)end)end)
+reopen.Activated:Connect(show)
+-- draggable panel
+local UIS=game:GetService("UserInputService");local drag,origin,start
+window.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=true;origin=i.Position;start=window.Position end end)
+window.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=false end end)
+UIS.InputChanged:Connect(function(i)if drag and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then local delta=i.Position-origin;window.Position=UDim2.new(start.X.Scale,start.X.Offset+delta.X,start.Y.Scale,start.Y.Offset+delta.Y)end end)
+-- key entry and dissolving-style transition
+local key=make(gui,"Frame",{Size=UDim2.new(.75,0,.42,0),Position=UDim2.new(.5,0,.5,0),AnchorPoint=Vector2.new(.5,.5),BackgroundColor3=C.panel});round(key,18);outline(key,C.purple)
+label(key,"♛ PERES HUB",22,C.light,true).Position=UDim2.new(0,18,0,18);label(key,"KEY VERIFICATION • UI DEMO",13,C.white,true).Position=UDim2.new(0,18,0,55);label(key,"Use the demo key to open the interface.",12,C.muted,false).Position=UDim2.new(0,18,0,85)
+local box=make(key,"TextBox",{Position=UDim2.new(0,18,0,125),Size=UDim2.new(1,-36,0,42),BackgroundColor3=C.card,Text="",PlaceholderText="Enter demo key",PlaceholderColor3=C.muted,TextColor3=C.white,Font=Enum.Font.Gotham,TextSize=14});round(box,9);outline(box,C.purple)
+local verify=btn(key,"VERIFY KEY");verify.Position=UDim2.new(0,18,0,180);verify.Size=UDim2.new(1,-36,0,42);verify.BackgroundColor3=C.purple
+label(key,"DEMO KEY: PERES-DEMO",11,C.muted,true).Position=UDim2.new(0,18,1,-32)
+verify.Activated:Connect(function()if box.Text=="PERES-DEMO"then verify.Text="ACCESS GRANTED";tw(key,{Size=UDim2.new(.02,0,.02,0),Rotation=8},.4);task.delay(.42,function()key:Destroy();show();page(1)end)else verify.Text="INVALID KEY";task.delay(.8,function()verify.Text="VERIFY KEY"end)end end)
