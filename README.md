@@ -1,17 +1,20 @@
 # PeresHub
 
-Mobile-friendly Roblox UI prototype for use in your own Roblox Studio experience or authorized test place.
+Repository setup for the PeresHub Roblox Studio UI project.
 
-## Files
-- `src/PeresHub_Studio_Prototype.lua`: UI prototype with demo key gate, navigation, FPS counter, and avatar preview.
-- `docs/SECURITY.md`: limitations and safe-use notes.
+## Scope
+A mobile-friendly UI prototype for your own Roblox Studio experience or an authorized test place. The UI concept includes navigation, an FPS readout, and an avatar preview.
 
-## Install
-1. Open your own Roblox experience in Studio.
+## Status
+- [x] Repository README and safety notes
+- [ ] Add and test the Studio LocalScript source
+- [ ] Verify mobile layout in Studio
+- [ ] Replace the demo key gate with server-side validation if authentication is needed
+
+## Studio install (once the source is added)
+1. Open your own experience in Roblox Studio.
 2. In Explorer, open StarterPlayer > StarterPlayerScripts.
-3. Create a LocalScript and paste the source from `src/PeresHub_Studio_Prototype.lua`.
-4. Run the experience and test.
+3. Create a LocalScript and paste the project's source.
+4. Run and test.
 
-Demo key: `PERES-DEMO-2026` (client-side demo only; not secure authentication).
-
-This repo is not an executor loader or cheat for third-party experiences.
+The client-side demo key from the prototype is not secure authentication. This repository is not an executor loader or cheat for third-party experiences.
