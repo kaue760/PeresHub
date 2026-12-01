@@ -58,7 +58,7 @@ local function avatarTile()
  table.insert(avatarConnections,RunService.RenderStepped:Connect(function(dt) if clone.Parent then clone:PivotTo(clone:GetPivot()*CFrame.Angles(0,dt*.45,0)) end end))
 end
 local function show(name)
- currentPage=name; clear(); heading.Text=({Home="⌂  Home",Player="♟  Player",Visual="◉  Visual",Misc="⚙  Misc",Settings="☷  Settings"})[name] or name
+ currentPage=name; layout.CellSize=UDim2.new(1,-8,0,name=="Player" and 230 or 82); clear(); heading.Text=({Home="⌂  Home",Player="♟  Player",Visual="◉  Visual",Misc="⚙  Misc",Settings="☷  Settings"})[name] or name
  headSub.Text=({Home="Bem-vindo ao Peres Hub!",Player="Prévia 3D do seu avatar",Visual="Controles visuais demonstrativos",Misc="Recursos extras da interface",Settings="Personalize seu painel"})[name] or ""
  if name=="Home" then tile("FPS Counter","Indicador demonstrativo",true); tile("Status","Protótipo • experiência autorizada",true); tile("Interface Premium","Visual do painel",true); tile("Mais Funções","Cartões demonstrativos",false)
  elseif name=="Player" then avatarTile(); tile("Movimento","Controles ilustrativos sem efeito de gameplay",false); tile("Personalização","Opções de exemplo",false)
