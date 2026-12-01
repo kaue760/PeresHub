@@ -7,7 +7,7 @@ local player=Players.LocalPlayer
 local pg=player:WaitForChild("PlayerGui")
 local old=pg:FindFirstChild("PeresHubDemo");if old then old:Destroy()end
 local state={speed=16,jump=50,compact=false,glow=true,particles=false,transitions=true,theme=true}
-local C={bg=Color3.fromRGB(9,8,14),panel=Color3.fromRGB(17,14,25),card=Color3.fromRGB(27,22,39),card2=Color3.fromRGB(36,29,50),purple=Color3.fromRGB(148,65,255),purple2=Color3.fromRGB(105,42,200),white=Color3.fromRGB(245,242,255),muted=Color3.fromRGB(160,151,179),green=Color3.fromRGB(80,220,155)}
+local C={bg=Color3.fromRGB(9,8,14),panel=Color3.fromRGB(17,14,25),card=Color3.fromRGB(27,22,39),card2=Color3.fromRGB(36,29,50),purple=Color3.fromRGB(148,65,255),purple2=Color3.fromRGB(105,42,200),white=Color3.fromRGB(245,242,255),muted=Color3.fromRGB(160,151,179),green=Color3.fromRGB(80,220,155),light=Color3.fromRGB(212,170,255)}
 local gui=Instance.new("ScreenGui");gui.Name="PeresHubDemo";gui.ResetOnSpawn=false;gui.IgnoreGuiInset=false;gui.DisplayOrder=999;gui.Parent=pg
 local function make(p,cl,props)local o=Instance.new(cl);for k,v in pairs(props)do o[k]=v end;o.Parent=p;return o end
 local function corner(o,r)local c=Instance.new("UICorner");c.CornerRadius=UDim.new(0,r);c.Parent=o end
@@ -36,7 +36,7 @@ local function cardTitle(f,txt,detail)local a=text(f,txt,14,C.white,true);a.Posi
 local function switch(name,desc,key)
  local f=card(62);cardTitle(f,name,desc);local on=state[key];local b=make(f,"TextButton",{Text="",BackgroundColor3=on and C.purple or C.card2,Size=UDim2.new(0,44,0,25),Position=UDim2.new(1,-56,0,18)});corner(b,13)
  local knob=make(b,"Frame",{Size=UDim2.new(0,17,0,17),Position=on and UDim2.new(1,-21,0,4)or UDim2.new(0,4,0,4),BackgroundColor3=C.white});corner(knob,9)
- b.Activated:Connect(function()state[key]=not state[key];on=state[key];tween(b,{BackgroundColor3=on and C.purple or C.card2);tween(knob,{Position=on and UDim2.new(1,-21,0,4)or UDim2.new(0,4,0,4)});end)
+ b.Activated:Connect(function()state[key]=not state[key];on=state[key];tween(b,{BackgroundColor3=on and C.purple or C.card2});tween(knob,{Position=on and UDim2.new(1,-21,0,4)or UDim2.new(0,4,0,4)});end)
 end
 local dragSlider=nil
 local function slider(name,key,min,max)
