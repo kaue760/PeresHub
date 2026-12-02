@@ -411,7 +411,8 @@ local function renderPage(index)
         addSwitch("Compact UI", "Preferência mantida durante a sessão", "compact")
         local about = makeCard(74)
         addCardText(about, "PERES HUB • v2.1", "Design inspirado no projeto original do Figma.")
-    endend
+    end
+end
 
 for index, tab in ipairs(tabs) do
     local button = create("TextButton", sidebar, {
