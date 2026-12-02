@@ -356,27 +356,41 @@ local function renderPage(index)
     end
 
     if index == 1 then
-        local welcome = makeCard(104)
+        local welcome = makeCard(88)
         local title = label(welcome, "PERES HUB", 20, COLORS.purpleLight, true)
-        title.Position = UDim2.fromOffset(14, 12)
-        local desc = label(welcome, "Interface carregada com sucesso!", 12, COLORS.white, false)
-        desc.Position = UDim2.fromOffset(14, 45)
-        local status = label(welcome, "●  ONLINE", 11, COLORS.green, true)
-        status.Position = UDim2.fromOffset(14, 72)
-        local stats = makeCard(76)
-        addCardText(stats, "Suas configurações", "Velocidade: " .. state.speedPreview .. "  •  Pulo: " .. state.jumpPreview)
-        addSwitch("Transições animadas", "Animações da interface", "transitions")
+        title.Position = UDim2.fromOffset(14, 10)
+        local desc = label(welcome, "Bem-vindo ao Peres Hub! • Interface Premium", 12, COLORS.white, false)
+        desc.Position = UDim2.fromOffset(14, 43)
+        local status = label(welcome, "●  INTERFACE ONLINE", 10, COLORS.green, true)
+        status.Position = UDim2.fromOffset(14, 64)
+
+        local features = {
+            { "▥  FPS Counter", "Mostra um indicador de FPS (prévia)", "glow" },
+            { "☻  Emotes", "Demonstração visual de emotes", "particles" },
+            { "➤  Fly Mode", "Opção ilustrativa de interface", "compact" },
+            { "ϟ  Performance", "Preferência visual de desempenho", "transitions" },
+            { "◇  Interface Premium", "Menu moderno e fluido", "theme" },
+        }
+        for _, feature in ipairs(features) do
+            addSwitch(feature[1], feature[2], feature[3])
+        end
+        local more = makeCard(64)
+        addCardText(more, "★  Mais funções", "Explore as abas Player, Visual e Settings.")
     elseif index == 2 then
+        local preview = makeCard(86)
+        addCardText(preview, "♟  Player Avatar Preview", "Prévia do personagem e controles da interface.")
+        local avatar = makeCard(62)
+        addCardText(avatar, "Seu personagem", "Prévia ilustrativa • Os controles abaixo são demonstrações.")
         addSlider("Speed preview (simulado)", "speedPreview", 0, 100)
         addSlider("Jump preview (simulado)", "jumpPreview", 0, 150)
-        local note = makeCard(64)
-        addCardText(note, "Modo demonstração", "Esses valores são apenas visuais e não mudam o personagem.")
     elseif index == 3 then
-        addSwitch("Glow effect", "Demonstração de preferência visual", "glow")
-        addSwitch("Particle effect", "Demonstração de preferência visual", "particles")
+        addSwitch("Remover efeitos (prévia)", "Demonstração de preferência visual", "glow")
+        addSwitch("Melhorar gráficos (prévia)", "Demonstração de preferência visual", "particles")
+        addSwitch("Modo noturno", "Tema escuro da interface", "theme")
+        addSwitch("Sem neblina (prévia)", "Apenas uma opção ilustrativa", "compact")
     elseif index == 4 then
         local utility = makeCard(94)
-        addCardText(utility, "Notificação rápida", "Teste o sistema de notificações.")
+        addCardText(utility, "Ferramentas rápidas", "Teste o sistema de notificações do PeresHub.")
         local action = create("TextButton", utility, {
             Text = "MOSTRAR NOTIFICAÇÃO",
             TextSize = 12,
@@ -392,12 +406,12 @@ local function renderPage(index)
             notify("PeresHub • Tudo certo!")
         end)
     elseif index == 5 then
+        addSwitch("Transições animadas", "Ativar animações da interface", "transitions")
+        addSwitch("Accent glow", "Preferência visual roxa", "glow")
         addSwitch("Compact UI", "Preferência mantida durante a sessão", "compact")
-        addSwitch("Accent glow", "Preferência visual", "glow")
-        local about = makeCard(70)
-        addCardText(about, "PeresHub • Studio Edition", "Interface demonstrativa • Build 2.0")
-    end
-end
+        local about = makeCard(74)
+        addCardText(about, "PERES HUB • v2.1", "Design inspirado no projeto original do Figma.")
+    endend
 
 for index, tab in ipairs(tabs) do
     local button = create("TextButton", sidebar, {
